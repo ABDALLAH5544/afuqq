@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}إنشاء حساب - منصة أفق{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card glass animate-on-scroll" data-aos="zoom-in">
+        <div class="auth-header">
+            <div class="auth-icon"><i class="fas fa-user-plus"></i></div>
+            <h2 class="text-gradient">انضم إلينا!</h2>
+            <p class="auth-desc">أنشئ حسابك وابدأ رحلتك التعليمية</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('signup') }}" id="signupForm" onsubmit="return validateSignup()">
+            <div class="form-grid">
+                <div>
+                    <label class="auth-label"><i class="fas fa-user"></i> الاسم الكامل</label>
+                    <input class="auth-form-input" type="text" name="name" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div>
+                    <label class="auth-label"><i class="fas fa-phone"></i> رقم الجوال</label>
+                    <input class="auth-form-input" type="tel" name="phone" required placeholder="05xxxxxxxx" pattern="[0-9+\- ]{6,20}">
+                </div>
+
+                <div>
+                    <label class="auth-label"><i class="fas fa-phone-square"></i> رقم ولي الأمر</label>
+                    <input class="auth-form-input" type="tel" name="guardian_phone" required placeholder="05xxxxxxxx" pattern="[0-9+\- ]{6,20}" autocomplete="tel">
+                </div>
+
+                <div>
+                    <label class="auth-label"><i class="fas fa-graduation-cap"></i> المرحلة الدراسية</label>
+                    <div class="select-wrap">
+                        <!-- native select (hidden) to submit value -->
+                        <select name="education_level" id="education_level" required hidden>
+                            <option value="">اختر الصف</option>
+                            <optgroup label="المرحلة الابتدائية">
+                                <option value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</option>
+                                <option value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</option>
+                                <option value="الالصف السادس الابتدائي">الصف السادس الابتدائي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الإعدادية">
+                                <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                                <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                                <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                            </optgroup>
+                            <optgroup label="المرحلة الثانوية">
+                                <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                                <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                                <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                            </optgroup>
+                        </select>
+
+                        <!-- custom UI -->
+                        <div class="custom-select" data-target="education_level" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="selected-text">اختر الصف</span>
+                            <span class="select-arrow">▾</span>
+                        </div>
+
+                        <div class="custom-options" data-target="education_level" role="listbox" aria-hidden="true">
+                            <div class="optgroup">
+                                <div class="optgroup-label">المرحلة الابتدائية</div>
+                                <div class="option" data-value="الصف الرابع الابتدائي">الصف الرابع الابتدائي</div>
+                                <div class="option" data-value="الصف الخامس الابتدائي">الصف الخامس الابتدائي</div>
+                                <div class="option" data-value="الصف السادس الابتدائي">الصف السادس الابتدائي</div>
+                            </div>
+                            <div class="optgroup">
+                                <div class="optgroup-label">المرحلة الإعدادية</div>
+                                <div class="option" data-value="الصف الأول الإعدادي">الصف الأول الإعدادي</div>
+                                <div class="option" data-value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</div>
+                                <div class="option" data-value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</div>
+                            </div>
+                            <div class="optgroup">
+                                <div class="optgroup-label">المرحلة الثانوية</div>
+                                <div class="option" data-value="الصف الأول الثانوي">الصف الأول الثانوي</div>
+                                <div class="option" data-value="الصف الثاني الثانوي">الصف الثاني الثانوي</div>
+                                <div class="option" data-value="الصف الثالث الثانوي">الصف الثالث الثانوي</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <label class="auth-label"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <input class="auth-form-input" type="password" name="password" id="password" required minlength="6" placeholder="••••••••">
+                </div>
+                <div style="grid-column: 1 / -1;">
+                    <label class="auth-label"><i class="fas fa-lock"></i> تأكيد كلمة المرور</label>
+                    <input class="auth-form-input" type="password" name="confirm_password" id="confirm_password" required minlength="6" placeholder="••••••••">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">إنشاء وتسجيل الدخول</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="auth-footer">
+            <p>لديك حساب بالفعل؟ <a href="{{ url_for('login') }}">سجل دخولك <i class="fas fa-arrow-left"></i></a></p>
+        </div>
+    </div>
+</section>
+
+<script>
+function validateSignup() {
+    const phone = document.querySelector('input[name="phone"]').value.trim();
+    const guardian = document.querySelector('input[name="guardian_phone"]').value.trim();
+    const pass = document.getElementById('password').value;
+    const confirm = document.getElementById('confirm_password').value;
+
+    if (pass !== confirm) {
+        alert('كلمتا المرور غير متطابقتين');
+        return false;
+    }
+
+    if (guardian && guardian === phone) {
+        alert('رقم ولي الأمر لا يمكن أن يكون نفس رقم الطالب');
+        return false;
+    }
+
+    return true;
+}
+</script>
+<script>
+// Custom select behavior for education_level
+;(function(){
+    function qs(selector, ctx){ return (ctx || document).querySelector(selector); }
+    function qsa(selector, ctx){ return (ctx || document).querySelectorAll(selector); }
+
+    var custom = qs('.custom-select[data-target="education_level"]');
+    var optionsPanel = qs('.custom-options[data-target="education_level"]');
+    var hiddenSelect = qs('#education_level');
+    var selectedText = custom && custom.querySelector('.selected-text');
+
+    if(!custom || !optionsPanel || !hiddenSelect) return;
+
+    function closePanel(){
+        optionsPanel.classList.remove('open');
+        optionsPanel.setAttribute('aria-hidden','true');
+        custom.setAttribute('aria-expanded','false');
+    }
+    function openPanel(){
+        optionsPanel.classList.add('open');
+        optionsPanel.setAttribute('aria-hidden','false');
+        custom.setAttribute('aria-expanded','true');
+    }
+
+    custom.addEventListener('click', function(e){
+        if(optionsPanel.classList.contains('open')) closePanel(); else openPanel();
+    });
+
+    // click option
+    optionsPanel.addEventListener('click', function(e){
+        var opt = e.target.closest('.option');
+        if(!opt) return;
+        var val = opt.getAttribute('data-value');
+        hiddenSelect.value = val;
+        // update display
+        selectedText.textContent = val;
+        // mark selected
+        qsa('.option', optionsPanel).forEach(function(o){ o.classList.remove('selected'); });
+        opt.classList.add('selected');
+        closePanel();
+    });
+
+    // close when clicking outside
+    document.addEventListener('click', function(e){
+        if(!custom.contains(e.target) && !optionsPanel.contains(e.target)) closePanel();
+    });
+
+    // keyboard support: Esc to close
+    document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') closePanel();
+    });
+})();
+</script>
+{% endblock %}

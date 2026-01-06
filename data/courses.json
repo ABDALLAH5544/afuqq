@@ -1,0 +1,119 @@
+[
+    {
+        "id": 1,
+        "title": "أساسيات بايثون",
+        "description": "تعلم البرمجة من الصفر مع بايثون",
+        "teacher": {
+            "name": "د. محمد أحمد",
+            "role": "مدرس برمجة",
+            "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135768.png"
+        },
+        "image": "https://img.youtube.com/vi/rfscVS0vtbw/maxresdefault.jpg",
+        "videos": [
+            {
+                "id": "kqtD5dpn9C8",
+                "title": "المتغيرات وأنواع البيانات - الدرس الثاني",
+                "comments": [
+                    {
+                        "user": "محمد",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": "زعيم والله",
+                        "date": "منذ يوم"
+                    },
+                    {
+                        "user": "القيصر",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": "python master",
+                        "date": "الآن"
+                    },
+                    {
+                        "user": "عبدالله أيمن",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": "بايثون",
+                        "date": "2025-11-28T10:36:31.247073"
+                    }
+                ]
+            }
+        ],
+        "students_count": 150,
+        "duration": "12 ساعة",
+        "level": "مبتدئ"
+    },
+    {
+        "id": 2,
+        "title": "تطوير بايثون",
+        "description": "HTML, CSS, JS, Flask - كل ما تحتاجه لتصبح مطور ويب",
+        "teacher": {
+            "name": "د. على محمد",
+            "role": "مطورة Full Stack",
+            "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135789.png"
+        },
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTav24kWl6x8SkqBkFwxfagLiiFqyd_9ZLUEA&s",
+        "videos": [
+            {
+                "id": "rfscVS0vtbw",
+                "title": "تعلم بايثون",
+                "comments": [
+                    {
+                        "user": "أحمد",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": ",fu]d",
+                        "date": "منذ 12ساعة"
+                    }
+                ]
+            }
+        ],
+        "students_count": 89,
+        "duration": "20 ساعة",
+        "level": "متوسط"
+    },
+    {
+        "id": 3,
+        "title": "الدحيح",
+        "description": "الدحيح أحمد غندور",
+        "teacher": {
+            "name": "أحمد غندور",
+            "role": "باحث في AI",
+            "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+        },
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4gwmEmDtcCCYP8tfDbcwiW109s8URYjUwSA&s",
+        "videos": [
+            {
+                "id": "b69HOs2U4lo",
+                "title": "الدحيح تانى يوم بعد القنبلة",
+                "comments": [
+                    {
+                        "user": "عبدالله",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": "ههههه",
+                        "date": "منذ يومين"
+                    },
+                    {
+                        "user": "عبدالله أيمن",
+                        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+                        "text": "اليبان راحت فى داهيه",
+                        "date": "2025-11-28T10:29:10.307833"
+                    }
+                ]
+            }
+        ],
+        "students_count": 200,
+        "duration": "15 ساعة",
+        "level": "متقدم"
+    },
+    {
+        "id": 4,
+        "title": "uvfn",
+        "description": "fffff",
+        "teacher": {
+            "name": "f",
+            "role": "f",
+            "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+        },
+        "image": "https://placehold.co/600x400/6366f1/FFF?text=Course",
+        "videos": [],
+        "students_count": 0,
+        "duration": "0 ساعة",
+        "level": "مبتدئ"
+    }
+]

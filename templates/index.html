@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero"
+    style="min-height: 90vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <!-- Background Elements -->
+    <div
+        style="position: absolute; top: -10%; right: -10%; width: 500px; height: 500px; background: var(--primary-color); filter: blur(150px); opacity: 0.3; border-radius: 50%;">
+    </div>
+    <div
+        style="position: absolute; bottom: -10%; left: -10%; width: 500px; height: 500px; background: var(--secondary-color); filter: blur(150px); opacity: 0.3; border-radius: 50%;">
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+        <h1 data-aos="fade-up" style="font-size: 4rem; font-weight: 800; margin-bottom: 1.5rem; line-height: 1.2;">
+            تعلم بلا حدود مع <br>
+            <span class="text-gradient">منصة أفق</span>
+        </h1>
+        <p data-aos="fade-up" data-aos-delay="100"
+            style="font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem;">
+            منصة تعليمية متطورة تجمع بين جمال التصميم وقوة المحتوى. ابدأ رحلتك التعليمية اليوم في بيئة تلهمك للإبداع.
+        </p>
+        <div data-aos="fade-up" data-aos-delay="200"
+            style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            {% if user %}
+            <a href="{{ url_for('courses') }}" class="btn btn-primary">
+                <i class="fas fa-book"></i> تصفح الكورسات
+            </a>
+            <a href="{{ url_for('profile') }}" class="btn btn-outline">
+                <i class="fas fa-user"></i> ملفي الشخصي
+            </a>
+            {% else %}
+            <a href="{{ url_for('signup') }}" class="btn btn-primary">
+                <i class="fas fa-rocket"></i> ابدأ الآن مجاناً
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" style="padding: 5rem 0; background: rgba(0,0,0,0.2);">
+    <div class="container">
+        <h2 class="section-title text-gradient" data-aos="fade-up"
+            style="text-align: center; font-size: 2.5rem; margin-bottom: 3rem; font-weight: 700;">
+            <i class="fas fa-star"></i> لماذا تختارنا؟
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+            <!-- Feature 1 -->
+            <div class="card glass" data-aos="fade-up" data-aos-delay="0"
+                style="padding: 2rem; text-align: center; transition: var(--transition);"
+                onmouseover="this.style.transform='translateY(-10px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">
+                    <i class="fas fa-rocket" style="color: var(--primary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">سرعة وأداء عالي</h3>
+                <p style="color: var(--text-muted);">تجربة مستخدم سلسة وسريعة بفضل أحدث تقنيات الويب.</p>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="card glass" data-aos="fade-up" data-aos-delay="100"
+                style="padding: 2rem; text-align: center; transition: var(--transition);"
+                onmouseover="this.style.transform='translateY(-10px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">
+                    <i class="fas fa-palette" style="color: var(--secondary-color);"></i>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">تصميم عصري</h3>
+                <p style="color: var(--text-muted);">واجهة مستخدم جذابة ومريحة للعين مع الوضع الليلي.</p>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="card glass" data-aos="fade-up" data-aos-delay="200"
+                style="padding: 2rem; text-align: center; transition: var(--transition);"
+                onmouseover="this.style.transform='translateY(-10px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">
+                    <i class="fas fa-graduation-cap" style="color: var(--accent-color);"></i>
+                </div>
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">محتوى متميز</h3>
+                <p style="color: var(--text-muted);">كورسات احترافية تغطي كافة المجالات التقنية.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Courses Section -->
+{% if courses %}
+<section style="padding: 5rem 0;">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 class="text-gradient" data-aos="fade-up"
+                style="font-size: 2.5rem; margin-bottom: 1rem; font-weight: 700;">
+                <i class="fas fa-book-open"></i> الكورسات المتاحة
+            </h2>
+            <p data-aos="fade-up" data-aos-delay="100"
+                style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                اختر من بين مجموعة متنوعة من الكورسات المصممة خصيصاً لتطوير مهاراتك
+            </p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2rem;">
+            {% for course in courses[:6] %}
+            <div class="card glass" data-aos="zoom-in" data-aos-delay="{{ loop.index0 * 50 }}"
+                style="overflow: hidden; display: flex; flex-direction: column; transition: var(--transition);"
+                onmouseover="this.style.transform='translateY(-10px)'; this.querySelector('img').style.transform='scale(1.1)'"
+                onmouseout="this.style.transform='translateY(0)'; this.querySelector('img').style.transform='scale(1)'">
+                <div style="height: 200px; overflow: hidden; position: relative;">
+                    <img src="{{ course.image }}" alt="{{ course.title }}"
+                        style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                    <div
+                        style="position: absolute; top: 10px; right: 10px; background: rgba(99, 102, 241, 0.9); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600;">
+                        <i class="fas fa-signal"></i> {{ course.level }}
+                    </div>
+                </div>
+                <div style="padding: 1.5rem; flex-grow: 1; display: flex; flex-direction: column;">
+                    <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem;">{{ course.title }}</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1;">{{
+                        course.description }}</p>
+
+                    <div
+                        style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                        <img src="{{ course.teacher.avatar }}" alt="{{ course.teacher.name }}"
+                            style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <div style="font-weight: 600; font-size: 0.9rem;">{{ course.teacher.name }}</div>
+                            <div style="color: var(--text-muted); font-size: 0.8rem;">{{ course.teacher.role }}</div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; color: var(--text-muted); font-size: 0.85rem;">
+                        <span><i class="fas fa-users"></i> {{ course.students_count }} طالب</span>
+                        <span><i class="fas fa-clock"></i> {{ course.duration }}</span>
+                    </div>
+
+                    {% if user %}
+                    <a href="{{ url_for('courses') }}" class="btn btn-primary"
+                        style="text-align: center; font-size: 0.9rem; justify-content: center;">
+                        <i class="fas fa-play"></i> ابدأ التعلم
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-primary"
+                        style="text-align: center; font-size: 0.9rem; justify-content: center;">
+                        <i class="fas fa-lock"></i> سجل للوصول
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% if courses|length > 6 %}
+        <div style="text-align: center; margin-top: 3rem;" data-aos="fade-up">
+            <a href="{{ url_for('courses') if user else url_for('login') }}" class="btn btn-outline"
+                style="font-size: 1.1rem;">
+                <i class="fas fa-th"></i> عرض جميع الكورسات
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+{% if not user %}
+<section
+    style="padding: 5rem 0; background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns=\"
+        http://www.w3.org/2000/svg\" viewBox=\"0 0 1440 320\">
+        <path fill=\"rgba(255,255,255,0.1)\"
+            d=\"M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z\">
+        </path></svg>
+    </div>
+
+    <div class="container" style="position: relative; z-index: 1; text-align: center;">
+        <h2 data-aos="fade-up" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; color: white;">
+            <i class="fas fa-rocket"></i> ابدأ رحلتك التعليمية الآن!
+        </h2>
+        <p data-aos="fade-up" data-aos-delay="100"
+            style="font-size: 1.2rem; margin-bottom: 2rem; color: rgba(255,255,255,0.9);">
+            انضم إلى آلاف الطلاب الذين يتعلمون ويطورون مهاراتهم معنا
+        </p>
+        <a href="{{ url_for('signup') }}" data-aos="fade-up" data-aos-delay="200" class="btn"
+            style="background: white; color: var(--primary-color); font-size: 1.1rem; padding: 1rem 2rem;">
+            <i class="fas fa-user-plus"></i> سجل مجاناً الآن
+        </a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

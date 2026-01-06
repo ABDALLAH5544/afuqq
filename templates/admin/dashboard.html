@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}لوحة التحكم - منصة أفق{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar" data-aos="fade-left">
+        <div class="sidebar-header">
+            <i class="fas fa-shield-alt"></i>
+            <h3>لوحة التحكم</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link active">
+                <i class="fas fa-chart-line"></i> الإحصائيات
+            </a>
+            <a href="{{ url_for('admin_students') }}" class="nav-link">
+                <i class="fas fa-users"></i> إدارة الطلاب
+            </a>
+            <a href="{{ url_for('admin_courses') }}" class="nav-link">
+                <i class="fas fa-book"></i> إدارة الكورسات
+            </a>
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <div class="admin-header" data-aos="fade-down">
+            <h1><i class="fas fa-chart-bar"></i> نظرة عامة</h1>
+            <p>مرحباً {{ user.name }}، هذه إحصائيات المنصة</p>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" data-aos="fade-up">
+            <div class="stat-card" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                <div class="stat-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_students }}</h3>
+                    <p>إجمالي الطلاب</p>
+                </div>
+            </div>
+
+            <div class="stat-card" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">
+                <div class="stat-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_courses }}</h3>
+                    <p>إجمالي الكورسات</p>
+                </div>
+            </div>
+
+            <div class="stat-card" style="background: linear-gradient(135deg, #10b981, #14b8a6);">
+                <div class="stat-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>{{ stats.total_videos }}</h3>
+                    <p>إجمالي الفيديوهات</p>
+                </div>
+            </div>
+
+            <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b, #f97316);">
+                <div class="stat-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="stat-info">
+                    <h3>98%</h3>
+                    <p>معدل الرضا</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions" data-aos="fade-up" data-aos-delay="100">
+            <h2><i class="fas fa-bolt"></i> إجراءات سريعة</h2>
+            <div class="actions-grid">
+                <a href="{{ url_for('admin_students') }}" class="action-card">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>إضافة طالب</h3>
+                    <p>إضافة طالب جديد للمنصة</p>
+                </a>
+                <a href="{{ url_for('admin_courses') }}" class="action-card">
+                    <i class="fas fa-plus-circle"></i>
+                    <h3>إضافة كورس</h3>
+                    <p>إنشاء كورس تعليمي جديد</p>
+                </a>
+                <a href="{{ url_for('admin_courses') }}" class="action-card">
+                    <i class="fas fa-video"></i>
+                    <h3>إضافة فيديو</h3>
+                    <p>رفع فيديو تعليمي جديد</p>
+                </a>
+                <a href="{{ url_for('admin_students') }}" class="action-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3>التقارير</h3>
+                    <p>عرض تقارير مفصلة</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="recent-activity" data-aos="fade-up" data-aos-delay="200">
+            <h2><i class="fas fa-history"></i> النشاطات الأخيرة</h2>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(99, 102, 241, 0.2);">
+                        <i class="fas fa-user-plus" style="color: #6366f1;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>طالب جديد انضم للمنصة</h4>
+                        <p>منذ ساعتين</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(236, 72, 153, 0.2);">
+                        <i class="fas fa-book" style="color: #ec4899;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>تم إضافة كورس جديد</h4>
+                        <p>منذ 5 ساعات</p>
+                    </div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-icon" style="background: rgba(16, 185, 129, 0.2);">
+                        <i class="fas fa-video" style="color: #10b981;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <h4>تم رفع فيديو جديد</h4>
+                        <p>منذ يوم واحد</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

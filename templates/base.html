@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}منصة أفق التعليمية{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('home') }}" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>منصة أفق</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('home') }}" class="nav-item"><i class="fas fa-home"></i> الرئيسية</a></li>
+                {% if user %}
+                <li><a href="{{ url_for('courses') }}" class="nav-item"><i class="fas fa-book"></i> كورساتي</a></li>
+                <li><a href="{{ url_for('profile') }}" class="nav-item"><i class="fas fa-user"></i> الملف الشخصي</a>
+                </li>
+                {% if user.role == 'admin' %}
+                <li><a href="{{ url_for('admin_dashboard') }}" class="nav-item"><i class="fas fa-cog"></i> لوحة
+                        التحكم</a></li>
+                {% endif %}
+                {% endif %}
+            </ul>
+            <div class="auth-buttons">
+                {% if user %}
+                <div class="user-menu">
+                    <img src="{{ user.avatar }}" alt="{{ user.name }}" class="user-avatar">
+                    <span class="user-name">{{ user.name }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline"
+                        style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                        <i class="fas fa-sign-out-alt"></i> تسجيل خروج
+                    </a>
+                </div>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    <i class="fas fa-sign-in-alt"></i> تسجيل دخول
+                </a>
+                <a href="{{ url_for('signup') }}" class="btn btn-primary"
+                    style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+                    <i class="fas fa-user-plus"></i> إنشاء حساب
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-container">
+        {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" data-aos="fade-down">
+            <i class="fas fa-{{ 'check-circle' if category == 'success' else 'exclamation-circle' }}"></i>
+            {{ message }}
+            <button class="close-alert">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> منصة أفق</h3>
+                    <p>منصة تعليمية متطورة لتعلم البرمجة والتقنية</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="{{ url_for('home') }}"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="{{ url_for('courses') if user else url_for('login') }}"><i
+                                    class="fas fa-chevron-left"></i> الكورسات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 منصة أفق. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Close flash messages
+        document.querySelectorAll('.close-alert').forEach(btn => {
+            btn.addEventListener('click', function () {
+                this.parentElement.style.animation = 'fadeOut 0.3s';
+                setTimeout(() => this.parentElement.remove(), 300);
+            });
+        });
+
+        // Auto-hide flash messages after 5 seconds
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.animation = 'fadeOut 0.3s';
+                setTimeout(() => alert.remove(), 300);
+            });
+        }, 5000);
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

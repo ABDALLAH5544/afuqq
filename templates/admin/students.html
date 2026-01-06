@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block title %}إدارة الطلاب - منصة أفق{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar" data-aos="fade-left">
+        <div class="sidebar-header">
+            <i class="fas fa-shield-alt"></i>
+            <h3>لوحة التحكم</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+                <i class="fas fa-chart-line"></i> الإحصائيات
+            </a>
+            <a href="{{ url_for('admin_students') }}" class="nav-link active">
+                <i class="fas fa-users"></i> إدارة الطلاب
+            </a>
+            <a href="{{ url_for('admin_courses') }}" class="nav-link">
+                <i class="fas fa-book"></i> إدارة الكورسات
+            </a>
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <div class="admin-header" data-aos="fade-down">
+            <h1><i class="fas fa-users"></i> إدارة الطلاب</h1>
+            <p>عرض وإدارة جميع الطلاب المسجلين في المنصة</p>
+        </div>
+
+        <!-- Students Table -->
+        <div class="admin-table" data-aos="fade-up">
+            <table>
+                <thead>
+                    <tr>
+                        <th>الصورة</th>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>تاريخ الانضمام</th>
+                        <th>الكورسات المسجلة</th>
+                        <th>الكورسات المكتملة</th>
+                        <th>النقاط</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>
+                            <img src="{{ student.avatar }}" alt="{{ student.name }}"
+                                style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                        </td>
+                        <td><strong>{{ student.name }}</strong></td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.joined }}</td>
+                        <td>
+                            <span class="badge badge-primary">
+                                <i class="fas fa-book"></i> {{ student.enrolled_courses|length }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-success">
+                                <i class="fas fa-check-circle"></i> {{ student.completed_courses }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge badge-warning">
+                                <i class="fas fa-star"></i> {{ student.points }}
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;"
+                                    onclick="viewStudent({{ student.id }})">
+                                    <i class="fas fa-eye"></i> عرض
+                                </button>
+                                <form method="POST" action="{{ url_for('delete_student', student_id=student.id) }}"
+                                    style="display: inline;"
+                                    onsubmit="return confirm('هل أنت متأكد من حذف هذا الطالب؟');">
+                                    <button type="submit" class="btn btn-danger"
+                                        style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                                        <i class="fas fa-trash"></i> حذف
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if not students %}
+        <div style="text-align: center; padding: 4rem 0;" data-aos="fade-up">
+            <i class="fas fa-users"
+                style="font-size: 5rem; color: var(--text-muted); opacity: 0.3; margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-muted); font-size: 1.5rem;">لا يوجد طلاب مسجلين حالياً</h3>
+        </div>
+        {% endif %}
+
+        <!-- Student Details Modal (Simple) -->
+        <div id="studentModal"
+            style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+            <div class="glass" style="max-width: 600px; width: 90%; padding: 2rem; position: relative;">
+                <button onclick="closeModal()"
+                    style="position: absolute; top: 1rem; left: 1rem; background: none; border: none; color: var(--text-color); font-size: 1.5rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+                <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-user"></i> تفاصيل الطالب</h2>
+                <div id="studentDetails"></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+    function viewStudent(studentId) {
+        const students = {{ students| tojson
+    }};
+    const student = students.find(s => s.id === studentId);
+    const courses = {{ courses| tojson }};
+
+    if (student) {
+        const enrolledCourses = courses.filter(c => student.enrolled_courses.includes(c.id));
+
+        let html = `
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <img src="${student.avatar}" alt="${student.name}" 
+                    style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color);">
+                <h3 style="margin-top: 1rem; font-size: 1.5rem;">${student.name}</h3>
+                <p style="color: var(--text-muted);">${student.email}</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 2rem;">
+                <div style="background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--primary-color);">${student.enrolled_courses.length}</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">كورسات مسجلة</div>
+                </div>
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 1rem; border-radius: 8px; text-align: center;">
+                    <div style="font-size: 2rem; font-weight: 800; color: var(--success-color);">${student.completed_courses}</div>
+                    <div style="color: var(--text-muted); font-size: 0.9rem;">كورسات مكتملة</div>
+                </div>
+            </div>
+            
+            <h4 style="margin-bottom: 1rem;"><i class="fas fa-book"></i> الكورسات المسجلة:</h4>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+        `;
+
+        if (enrolledCourses.length > 0) {
+            enrolledCourses.forEach(course => {
+                html += `
+                    <div style="padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid var(--border-color);">
+                        <strong>${course.title}</strong>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">${course.description}</p>
+                    </div>
+                `;
+            });
+        } else {
+            html += '<p style="color: var(--text-muted); text-align: center;">لم يسجل في أي كورس بعد</p>';
+        }
+
+        html += '</div>';
+
+        document.getElementById('studentDetails').innerHTML = html;
+        document.getElementById('studentModal').style.display = 'flex';
+    }
+}
+
+    function closeModal() {
+        document.getElementById('studentModal').style.display = 'none';
+    }
+
+    // Close modal on outside click
+    document.getElementById('studentModal')?.addEventListener('click', function (e) {
+        if (e.target === this) closeModal();
+    });
+</script>
+{% endblock %}

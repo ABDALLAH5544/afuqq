@@ -1,0 +1,33 @@
+[
+    {
+        "id": 1,
+        "name": "القيصر",
+        "email": "alka@gmail.com",
+        "phone": "01112714746",
+        "password": "alk123",
+        "role": "admin",
+        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+        "joined": "ديسمبر 2024",
+        "enrolled_courses": [],
+        "completed_courses": 0,
+        "points": 0
+    },
+    {
+        "id": 2,
+        "name": "عبدالله",
+        "email": "a@a",
+        "phone": "01112714746",
+        "guardian_phone": "",
+        "password": "123456",
+        "role": "student",
+        "avatar": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+        "joined": "2025-12-05T11:49:06.057133",
+        "enrolled_courses": [
+            1,
+            2
+        ],
+        "completed_courses": 0,
+        "points": 0,
+        "education": "high_school"
+    }
+]

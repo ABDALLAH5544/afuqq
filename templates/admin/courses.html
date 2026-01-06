@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+
+{% block title %}إدارة الكورسات - منصة أفق{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-layout">
+    <aside class="admin-sidebar" data-aos="fade-left">
+        <div class="sidebar-header">
+            <i class="fas fa-shield-alt"></i>
+            <h3>لوحة التحكم</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('admin_dashboard') }}" class="nav-link">
+                <i class="fas fa-chart-line"></i> الإحصائيات
+            </a>
+            <a href="{{ url_for('admin_students') }}" class="nav-link">
+                <i class="fas fa-users"></i> إدارة الطلاب
+            </a>
+            <a href="{{ url_for('admin_courses') }}" class="nav-link active">
+                <i class="fas fa-book"></i> إدارة الكورسات
+            </a>
+            <a href="{{ url_for('home') }}" class="nav-link">
+                <i class="fas fa-home"></i> العودة للرئيسية
+            </a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <div class="admin-header" data-aos="fade-down">
+            <h1><i class="fas fa-book"></i> إدارة الكورسات</h1>
+            <p>إضافة وتعديل وحذف الكورسات والفيديوهات</p>
+        </div>
+
+        <!-- Add Course Form -->
+        <div class="admin-form" data-aos="fade-up">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-plus-circle"></i> إضافة كورس جديد</h2>
+            <form method="POST" action="{{ url_for('add_course') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> عنوان الكورس</label>
+                        <input type="text" name="title" required placeholder="مثال: أساسيات بايثون">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-signal"></i> المستوى</label>
+                        <select name="level" required>
+                            <option value="مبتدئ">مبتدئ</option>
+                            <option value="متوسط">متوسط</option>
+                            <option value="متقدم">متقدم</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-align-right"></i> الوصف</label>
+                    <textarea name="description" rows="3" required placeholder="وصف مختصر للكورس"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> اسم المدرس</label>
+                        <input type="text" name="teacher_name" required placeholder="د. محمد أحمد">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-briefcase"></i> المسمى الوظيفي</label>
+                        <input type="text" name="teacher_role" required placeholder="مدرس برمجة">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> رابط صورة المدرس</label>
+                        <input type="url" name="teacher_avatar" placeholder="https://example.com/avatar.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-clock"></i> مدة الكورس</label>
+                        <input type="text" name="duration" placeholder="12 ساعة">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-image"></i> رابط صورة الكورس</label>
+                    <input type="url" name="image" placeholder="https://example.com/course-image.jpg">
+                </div>
+
+                <button type="submit" class="btn btn-primary"
+                    style="width: 100%; justify-content: center; padding: 1rem; font-size: 1.1rem;">
+                    <i class="fas fa-plus-circle"></i> إضافة الكورس
+                </button>
+            </form>
+        </div>
+
+        <!-- Courses List -->
+        <div style="margin-bottom: 2rem;" data-aos="fade-up" data-aos-delay="100">
+            <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-list"></i> الكورسات المتاحة ({{ courses|length }})</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+                {% for course in courses %}
+                <div class="glass" style="padding: 1.5rem; border: 1px solid var(--border-color);">
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <img src="{{ course.image }}" alt="{{ course.title }}"
+                            style="width: 100px; height: 70px; border-radius: 8px; object-fit: cover;">
+                        <div style="flex-grow: 1;">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">{{ course.title }}</h3>
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">{{ course.description[:60] }}...
+                            </p>
+                        </div>
+                    </div>
+
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding: 0.75rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">
+                            <i class="fas fa-video"></i> {{ course.videos|length }} فيديو
+                        </span>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">
+                            <i class="fas fa-users"></i> {{ course.students_count }} طالب
+                        </span>
+                        <span class="badge badge-primary">{{ course.level }}</span>
+                    </div>
+
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button onclick="showAddVideo({{ course.id }}, '{{ course.title }}')" class="btn btn-primary"
+                            style="flex: 1; justify-content: center; font-size: 0.9rem; padding: 0.75rem;">
+                            <i class="fas fa-video"></i> إضافة فيديو
+                        </button>
+                        <form method="POST" action="{{ url_for('delete_course', course_id=course.id) }}"
+                            style="flex: 1;"
+                            onsubmit="return confirm('هل أنت متأكد من حذف هذا الكورس وجميع فيديوهاته؟');">
+                            <button type="submit" class="btn btn-danger"
+                                style="width: 100%; justify-content: center; font-size: 0.9rem; padding: 0.75rem;">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Videos List -->
+                    {% if course.videos|length > 0 %}
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                        <h4 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: var(--text-muted);">
+                            <i class="fas fa-list"></i> الفيديوهات:
+                        </h4>
+                        {% for video in course.videos %}
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; background: rgba(255,255,255,0.02); border-radius: 6px; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.85rem;">{{ video.title }}</span>
+                            <form method="POST"
+                                action="{{ url_for('delete_video', course_id=course.id, video_id=video.id) }}"
+                                style="display: inline;" onsubmit="return confirm('هل أنت متأكد من حذف هذا الفيديو؟');">
+                                <button type="submit"
+                                    style="background: none; border: none; color: var(--danger-color); cursor: pointer; padding: 0.25rem 0.5rem;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if not courses %}
+        <div style="text-align: center; padding: 4rem 0;" data-aos="fade-up">
+            <i class="fas fa-book"
+                style="font-size: 5rem; color: var(--text-muted); opacity: 0.3; margin-bottom: 1rem;"></i>
+            <h3 style="color: var(--text-muted); font-size: 1.5rem;">لا توجد كورسات متاحة حالياً</h3>
+        </div>
+        {% endif %}
+    </main>
+</div>
+
+<!-- Add Video Modal -->
+<div id="videoModal"
+    style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+    <div class="glass" style="max-width: 600px; width: 90%; padding: 2rem; position: relative;">
+        <button onclick="closeVideoModal()"
+            style="position: absolute; top: 1rem; left: 1rem; background: none; border: none; color: var(--text-color); font-size: 1.5rem; cursor: pointer;">
+            <i class="fas fa-times"></i>
+        </button>
+        <h2 style="margin-bottom: 1.5rem;"><i class="fas fa-video"></i> إضافة فيديو</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">الكورس: <strong id="courseName"></strong></p>
+
+        <form method="POST" action="{{ url_for('add_video') }}">
+            <input type="hidden" name="course_id" id="courseId">
+
+            <div class="form-group">
+                <label><i class="fas fa-heading"></i> عنوان الفيديو</label>
+                <input type="text" name="title" required placeholder="مثال: مقدمة في بايثون - الدرس الأول">
+            </div>
+
+            <div class="form-group">
+                <label><i class="fab fa-youtube"></i> رابط الفيديو من YouTube</label>
+                <input type="text" name="youtube_url" required
+                    placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    <i class="fas fa-info-circle"></i>
+                    الصق الرابط الكامل للفيديو من YouTube
+                    <br>
+                    <strong>مثال:</strong> https://www.youtube.com/watch?v=dQw4w9WgXcQ أو https://youtu.be/dQw4w9WgXcQ
+                </p>
+            </div>
+
+            <div
+                style="background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 8px; border: 1px solid var(--primary-color); margin-bottom: 1.5rem;">
+                <p style="font-size: 0.9rem; color: var(--text-color);">
+                    <i class="fas fa-shield-alt" style="color: var(--primary-color);"></i>
+                    <strong>ملاحظة هامة:</strong> تأكد من أن الفيديو على YouTube مضبوط على "غير مدرج" أو "خاص" لحماية
+                    المحتوى.
+                </p>
+            </div>
+
+            <button type="submit" class="btn btn-primary"
+                style="width: 100%; justify-content: center; padding: 1rem; font-size: 1.1rem;">
+                <i class="fas fa-plus-circle"></i> إضافة الفيديو
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showAddVideo(courseId, courseName) {
+        document.getElementById('courseId').value = courseId;
+        document.getElementById('courseName').textContent = courseName;
+        document.getElementById('videoModal').style.display = 'flex';
+    }
+
+    function closeVideoModal() {
+        document.getElementById('videoModal').style.display = 'none';
+    }
+
+    // Close modal on outside click
+    document.getElementById('videoModal')?.addEventListener('click', function (e) {
+        if (e.target === this) closeVideoModal();
+    });
+</script>
+{% endblock %}
